@@ -51,23 +51,62 @@ This repository is structured chapter-by-chapter following the LDD3 book. I am p
 
 Once your environment is set up according to the [Setup Guide](setup_en.md), you can compile modules using the kernel's Kbuild system.
 
-### Build a Module
-Go to a specific module subdirectory (e.g., 01_hello_rust`) and run:
+### 1. Configure rust-analyzer (IDE support)
+
+Edit [`ldd-config.sh`](ldd-config.sh) to match your environment:
+
 ```bash
+export KERNEL_DIR="/path/to/your/linux-kernel"
+export RUSTUP_TOOLCHAIN="1.82.0-x86_64-unknown-linux-gnu"
+```
+
+Then register a module with rust-analyzer (run once per new module):
+
+```bash
+chmod +x gen-ra.sh
+./gen-ra.sh add 02_scull
+```
+
+This generates/updates the root-level `rust-project.json` that rust-analyzer
+uses for **code navigation and auto-completion**. Restart rust-analyzer after
+running this command:
+
+> `Ctrl+Shift+P` → `rust-analyzer: Restart Server`
+
+Other available commands:
+
+```bash
+./gen-ra.sh list            # list all registered modules
+./gen-ra.sh remove 02_scull # unregister a module
+./gen-ra.sh init            # (re)initialize kernel crates only
+```
+
+### 2. Build a Module
+
+Go to a specific module subdirectory and run:
+
+```bash
+cd 02_scull
 make
 ```
 
-### Load & Unload Module
+### 3. Load & Unload Module
+
 ```bash
 # Insert the module
-make load
+make load  
+# or
+sudo insmod rust_scull.ko
+sudo modprobe rust_scull
 
-# Check the print log
+# Check the kernel log
 dmesg | tail -n 10
 
 # Remove the module
 make unload
-```
+# or
+sudo rmmod rust_scull
+sudo modprobe -r rust_scull
 
 ---
 

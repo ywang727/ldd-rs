@@ -35,5 +35,9 @@ load:
 unload:
 	@echo ">> Unloading kernel module..."
 	sudo rmmod $(DRIVER_NAME).ko
+02_scull/Makefile
+
+
+.PHONY: ra
 
 endif

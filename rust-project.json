@@ -1,0 +1,68 @@
+{
+    "sysroot_src": "/home/yong/.rustup/toolchains/1.82.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library",
+    "crates": [
+        {
+            "display_name": "macros",
+            "root_module": "/home/yong/Downloads/linux-7.0.7/rust/macros/lib.rs",
+            "edition": "2021",
+            "deps": [],
+            "is_proc_macro": true
+        },
+        {
+            "display_name": "bindings",
+            "root_module": "/home/yong/Downloads/linux-7.0.7/rust/bindings/lib.rs",
+            "edition": "2021",
+            "deps": [],
+            "cfg": [
+                "CONFIG_RUST"
+            ]
+        },
+        {
+            "display_name": "kernel",
+            "root_module": "/home/yong/Downloads/linux-7.0.7/rust/kernel/lib.rs",
+            "edition": "2021",
+            "deps": [
+                {
+                    "crate": 0,
+                    "name": "macros"
+                },
+                {
+                    "crate": 1,
+                    "name": "bindings"
+                }
+            ],
+            "cfg": [
+                "CONFIG_RUST",
+                "CONFIG_MISC_DEVICES"
+            ]
+        },
+        {
+            "display_name": "scull",
+            "root_module": "/home/yong/work/ldd-rs/02_scull/scull.rs",
+            "edition": "2021",
+            "deps": [
+                {
+                    "crate": 2,
+                    "name": "kernel"
+                }
+            ],
+            "cfg": [
+                "CONFIG_RUST"
+            ]
+        },
+        {
+            "display_name": "hello_rust",
+            "root_module": "/home/yong/work/ldd-rs/01_hello_rust/hello_rust.rs",
+            "edition": "2021",
+            "deps": [
+                {
+                    "crate": 2,
+                    "name": "kernel"
+                }
+            ],
+            "cfg": [
+                "CONFIG_RUST"
+            ]
+        }
+    ]
+}
